@@ -5,22 +5,55 @@ backend:
   image:
     repository: shoplist-backend
     tag: local
+  resources:            # חדש. באותה הזחה כמו image
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
 
 stats:
-  replicas: 2
+  replicas: 1           # ברירת מחדל 1. את ה-2 שמים ב-values-big.yaml
   image:
     repository: shoplist-stats
     tag: local
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
 
 frontend:
   replicas: 1
   nodePort: 30080
   image:
     repository: shoplist-frontend
-    tag: local    
+    tag: local
+  resources:
+    requests:
+      cpu: 50m
+      memory: 32Mi
+    limits:
+      cpu: 200m
+      memory: 64Mi
 
 postgres:
   database: shoplist
   user: shopuser
   password: shoppass
+  storage: 1Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "1"          # עם מירכאות, כמו בדרישות
+      memory: 512Mi
+
+backup:                 # לחלק ב. אפשר להוסיף כבר עכשיו
+  enabled: true
+  schedule: "0 2 * * *"
   storage: 1Gi

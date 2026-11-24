@@ -26,9 +26,16 @@ spec:
             - containerPort: 5432   # postgres port
           readinessProbe:
             exec:
-              command: ["pg_isready", "-U", "____", "-d", "____"]   # user and database from the Secret, plain text
+              command: ["pg_isready", "-U", {{ .Values.postgres.user | quote }}, "-d", {{ .Values.postgres.database | quote }}] # user and database from the Secret, plain text
             initialDelaySeconds: 5
             periodSeconds: 10
+          resources:
+            requests:
+              cpu: {{ .Values.postgres.resources.requests.cpu | quote }}
+              memory: {{ .Values.postgres.resources.requests.memory }}
+            limits:
+              cpu: {{ .Values.postgres.resources.limits.cpu | quote }}
+              memory: {{ .Values.postgres.resources.limits.memory }}
           volumeMounts:
             - name: postgres-data            # must match the storage volume name below
               mountPath: /var/lib/postgresql/data
